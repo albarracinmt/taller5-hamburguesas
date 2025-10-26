@@ -44,13 +44,7 @@ public class ProductoMenu implements Producto
      * El texto incluye el nombre del producto y su costo
      */
     @Override
-    public String generarTextoFactura( )
-    {
-        StringBuffer sb = new StringBuffer( );
-        sb.append( nombre + "\n" );
-        sb.append( "            " + getPrecio( ) + "\n" );
-
-        return sb.toString( );
+    public String generarTextoFactura( ) {
+        return nombre + "\t" + getPrecio();
     }
-
 }

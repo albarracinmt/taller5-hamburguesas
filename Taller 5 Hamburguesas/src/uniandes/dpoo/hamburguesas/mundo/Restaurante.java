@@ -309,5 +309,12 @@ public class Restaurante
             reader.close( );
         }
     }
+    
+    
+    
+    
+    public ArrayList<Combo> getCombos() {
+        return menuCombos;
+    }
 
 }

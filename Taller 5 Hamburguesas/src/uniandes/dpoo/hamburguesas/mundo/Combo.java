@@ -47,31 +47,22 @@ public class Combo implements Producto
      * El precio está basado en aplicarle el descuento del combo al valor de cada uno de los productos.
      */
     @Override
-    public int getPrecio( )
-    {
-        double precio = 0;
-        for( Producto i : itemsCombo )
-        {
-            precio += i.getPrecio( );
+    public int getPrecio() {
+        int suma = 0;
+        for (Producto i : itemsCombo) {
+            suma += i.getPrecio();
         }
-
-        return ( int ) ( precio * descuento );
+        return (int) Math.round(suma * (1 - descuento));
     }
 
-    /**
-     * Genera el texto que debe aparecer en la factura.
-     * 
-     * El texto incluye el nombre del combo, su costo y el valor del descuento
-     */
     @Override
-    public String generarTextoFactura( )
-    {
-        StringBuffer sb = new StringBuffer( );
-        sb.append( "Combo " + nombreCombo + "\n" );
-        sb.append( " Descuento: " + descuento + "\n" );
-        sb.append( "            " + getPrecio( ) + "\n" );
-
-        return sb.toString( );
+    public String generarTextoFactura() {
+        return nombreCombo + "\t" + getPrecio();
     }
+
+    public void agregarItemACombo(ProductoMenu p) {
+        itemsCombo.add(p);
+    }
+
 
 }
